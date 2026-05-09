@@ -1,65 +1,10 @@
-const express = require("express");
-const PORT = 8000;
-const app = express();
-app.use(express.json());
-const books = [
-  {
-    id: 1,
-    name: "Coding is Dead",
-    author: "Ashis Kumar Paul",
-    price: "500",
-  },
-  {
-    id: 2,
-    name: "Javascript is Dead",
-    author: "Ashis Kumar Paul",
-    price: "1000",
-  },
-  {
-    id: 3,
-    name: "React is Dead",
-    author: "Ashis Kumar Paul",
-    price: "1500",
-  },
-  {
-    id: 4,
-    name: "Coding is Dead",
-    author: "Ashis Kumar Paul",
-    price: "500",
-  },
-  {
-    id: 5,
-    name: "Javascript is Dead",
-    author: "Ashis Kumar Paul",
-    price: "1000",
-  },
-  {
-    id: 6,
-    name: "React is Dead",
-    author: "Ashis Kumar Paul",
-    price: "1500",
-  },
-];
+require("dotenv").config();
+const http = require("http");
+const app = require("./app/app");
+const server = http.createServer(app);
 
-app.get("/", (req, res, next) => {
-  const resultFiveHundred = books.filter((book) => book.price <= 500);
-  const resultOneHundred = books.filter((book) => book.price <= 1000);
-  if (req.query.show === "all") {
-    res.json(books);
-  } else if (req.query.price === "500") {
-    res.json(resultFiveHundred);
-  } else if (req.query.price === "1000") {
-    res.json(resultOneHundred);
-  }
-  res.json(books);
-});
+const PORT = process.env.PORT || 5000;
 
-app.post("/book", (req, res, next) => {
-  console.log(req.body);
-  const book = req.body;
-  books.push(book);
-  res.json(books);
-});
-app.listen(PORT, () => {
-  console.log("Server is listing on port 8000");
+server.listen(PORT, () => {
+  console.log(`Server is listing http://localhost:${PORT}`);
 });
